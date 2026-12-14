@@ -1,0 +1,138 @@
+@import "tailwindcss";
+
+/*
+ * Brand palette
+ * Built from the company logo's green (#37562C), paired with warm neutrals,
+ * an earth tone that identifies excavation work, and an equipment-yellow
+ * accent for calls to action.
+ */
+@theme {
+  --color-forest-50: #f2f5ee;
+  --color-forest-100: #e1e9d9;
+  --color-forest-200: #c3d3b4;
+  --color-forest-300: #9bb487;
+  --color-forest-400: #6f8f5c;
+  --color-forest-500: #4a6e3c;
+  --color-forest-600: #37562c; /* logo green */
+  --color-forest-700: #2c4624;
+  --color-forest-800: #22371d;
+  --color-forest-900: #1a2a16;
+  --color-forest-950: #111c0e;
+
+  --color-earth-50: #f8f3ec;
+  --color-earth-100: #efe3d2;
+  --color-earth-200: #dfc6a5;
+  --color-earth-300: #c9a274;
+  --color-earth-400: #b0804f;
+  --color-earth-500: #96663a;
+  --color-earth-600: #7b512e;
+  --color-earth-700: #623f26;
+  --color-earth-800: #4a3020;
+  --color-earth-900: #33221a;
+
+  --color-amber-cta: #f0b429;
+  --color-amber-cta-hover: #f7c64f;
+
+  --color-bone: #f6f3ec;
+  --color-sand: #ebe5d8;
+  --color-charcoal: #1c1e1a;
+  --color-ink: #23261f;
+
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-heading), ui-sans-serif, system-ui, sans-serif;
+  --font-serif: var(--font-accent), ui-serif, Georgia, serif;
+
+  --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 6rem;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    background-color: var(--color-bone);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    text-rendering: optimizeLegibility;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: var(--color-amber-cta);
+    color: var(--color-charcoal);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-amber-cta);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .container-site {
+    width: 100%;
+    max-width: 80rem;
+    margin-inline: auto;
+    padding-inline: 1.25rem;
+  }
+
+  @media (min-width: 640px) {
+    .container-site {
+      padding-inline: 2rem;
+    }
+  }
+
+  .eyebrow {
+    font-family: var(--font-display);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  /* Prose for service and about pages */
+  .prose-site p + p {
+    margin-top: 1.1em;
+  }
+}
+
+/*
+ * Scroll reveal (see components/ui/reveal.tsx). Elements are visible by default;
+ * the script only adds data-hidden to elements that start below the fold.
+ */
+[data-reveal] {
+  transition:
+    opacity 0.7s var(--ease-out-soft),
+    transform 0.7s var(--ease-out-soft);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+[data-reveal][data-hidden] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Native <dialog> backdrop for the gallery lightbox */
+dialog.lightbox::backdrop {
+  background: rgb(10 14 8 / 0.92);
+}
